@@ -1,543 +1,555 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amrit Sagar | Autonomous AI & Robotics Systems</title>
-  <meta name="description" content="Robotic & Agentic Systems Portfolio of Amrit Sagar. Black, White & Cyber Yellow HUD Interface.">
-  <!-- Fonts: Chakra Petch (Robotics/HUD) + JetBrains Mono + Orbitron -->
+  <title>Amrit Sagar — Software Engineer &amp; Systems Developer</title>
+  <meta name="description" content="Portfolio of Amrit Sagar — Computer Science student, competitive programmer, and systems developer building reliable software and hardware projects.">
+
+  <!-- Clean Architectural Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,700&family=JetBrains+Mono:wght@400;500;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="mech-theme">
+<body>
 
-  <!-- HUD Grid Overlay & Scanning Laser Line -->
-  <div class="hud-grid-overlay"></div>
-  <div class="scanline"></div>
+  <!-- Interactive 3D WebGL Background Canvas (Hero & Subtle Ambient Depth) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- Top Mechanical Header / Navbar -->
-  <header class="mech-navbar">
-    <div class="nav-container">
-      <a href="#home" class="mech-logo">
-        <span class="hazard-tag">//</span>
-        <span class="logo-core">MECH<span class="text-yellow">.01</span></span>
-        <span class="hud-bracket">[SYS_ONLINE]</span>
+  <!-- Subtle Radial Ambient Glow -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="#home" class="brand">
+        <span class="brand-mark" aria-hidden="true">AS</span>
+        <span class="brand-name">Amrit Sagar</span>
       </a>
 
-      <ul class="mech-nav-links">
-        <li><a href="#about"><span class="nav-num">01//</span> ABOUT</a></li>
-        <li><a href="#skills"><span class="nav-num">02//</span> SUBSYSTEMS</a></li>
-        <li><a href="#telemetry"><span class="nav-num">03//</span> TELEMETRY</a></li>
-        <li><a href="#timeline"><span class="nav-num">04//</span> EVOLUTION</a></li>
-        <li><a href="#contact" class="btn-yellow-sm">CONNECT &gt;&gt;</a></li>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#profiles">Coding Profiles</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
       </ul>
 
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle Light / Dark Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
   </header>
 
-  <!-- Hero Section with Photo Aside -->
-  <section id="home" class="hero-section">
-    <div class="container hero-split">
-      
-      <!-- Left Column: Specs, Flashing Name, Bio, Actions -->
-      <div class="hero-text-side">
-        
-        <div class="hud-status-badge">
-          <span class="pulse-beacon"></span>
-          <span class="badge-text">ROBOTICS & AGENTIC ARCHITECTURE // REV 2.4</span>
-        </div>
+  <main>
 
-        <h1 class="hero-headline">
-          OPERATOR: <br>
-          <span class="flashing-name" data-text="AMRIT SAGAR">AMRIT SAGAR</span>
-        </h1>
-
-        <div class="sub-headline-bracket">
-          <span class="bracket-symbol">[</span>
-          <span class="sub-text">AI AGENT SPECIALIST &bull; CLI OPERATOR &bull; SYSTEMS RESEARCH</span>
-          <span class="bracket-symbol">]</span>
-        </div>
-
-        <p class="hero-description">
-          Engineered for high-momentum software and autonomous agent systems. Bridging low-level 
-          <span class="text-white bold">C computation</span>, rapid <span class="text-white bold">Python scripting</span>, 
-          and advanced <span class="text-yellow bold">AGY Multi-Agent</span> pipelines with daily physical discipline.
-        </p>
-
-        <!-- Mechanical Action Buttons -->
-        <div class="hero-actions">
-          <a href="#skills" class="mech-btn btn-primary-yellow">
-            <span class="btn-corner"></span>
-            INITIALIZE SUBSYSTEMS
-            <span class="btn-arrow">&#9658;</span>
-          </a>
-          <a href="#telemetry" class="mech-btn btn-outline-white">
-            <span class="btn-corner"></span>
-            RUN CLI TERMINAL
-          </a>
-        </div>
-
-        <!-- Robotics Status Meters -->
-        <div class="mech-stats-strip">
-          <div class="stat-unit">
-            <div class="stat-header">
-              <span class="stat-code">SYS-01</span>
-              <span class="stat-val text-yellow">98%</span>
-            </div>
-            <div class="stat-bar"><div class="stat-fill" style="width: 98%;"></div></div>
-            <span class="stat-name">CLI ACCELERATION</span>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Computer Science · Newton School of Technology × Rishihood University</span>
           </div>
 
-          <div class="stat-unit">
-            <div class="stat-header">
-              <span class="stat-code">SYS-02</span>
-              <span class="stat-val text-yellow">100%</span>
-            </div>
-            <div class="stat-bar"><div class="stat-fill" style="width: 100%;"></div></div>
-            <span class="stat-name">AGY AI WORKFLOWS</span>
+          <h1 class="hero-title">
+            Engineering clean software, algorithms, and <span class="accent-gradient">embedded systems.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            I’m <strong>Amrit Sagar</strong>, a software developer and competitive programmer focused on C, Python, Data Structures &amp; Algorithms, and full-stack web engineering — from building an autonomous fire-detecting robot in Class 10 to developing security and developer tools today.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#profiles" class="btn btn-secondary">Coding Profiles</a>
           </div>
 
-          <div class="stat-unit">
-            <div class="stat-header">
-              <span class="stat-code">SYS-03</span>
-              <span class="stat-val text-yellow">MAX</span>
-            </div>
-            <div class="stat-bar"><div class="stat-fill" style="width: 95%;"></div></div>
-            <span class="stat-name">GYM & DISCIPLINE</span>
+          <div class="hero-quick-links" aria-label="Direct Profile Links">
+            <a href="https://github.com/Amrit-sagarr" target="_blank" rel="noopener noreferrer" class="quick-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://codeforces.com/profile/Amrit_sagar" target="_blank" rel="noopener noreferrer" class="quick-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 7.5A1.5 1.5 0 0 1 6 9v10.5A1.5 1.5 0 0 1 4.5 21h-3A1.5 1.5 0 0 1 0 19.5V9a1.5 1.5 0 0 1 1.5-1.5h3zm9-4.5A1.5 1.5 0 0 1 15 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5v-15A1.5 1.5 0 0 1 10.5 3h3zm9 7.5A1.5 1.5 0 0 1 24 12v7.5a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5V12a1.5 1.5 0 0 1 1.5-1.5h3z"/></svg>
+              <span>Codeforces</span>
+            </a>
+            <a href="https://leetcode.com/u/Amrit_sagar" target="_blank" rel="noopener noreferrer" class="quick-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+              <span>LeetCode</span>
+            </a>
           </div>
         </div>
 
+        <!-- 3D Interactive Stage Card -->
+        <div class="hero-visual reveal">
+          <div class="hero-stage tilt-card" data-tilt>
+            <canvas id="hero-3d-object" aria-label="Interactive 3D Geometric Mesh"></canvas>
+            <div class="stage-overlay-top">
+              <span class="stage-badge">Interactive 3D Scene</span>
+              <span class="stage-hint">Move cursor to orbit</span>
+            </div>
+            <div class="stage-overlay-bottom">
+              <div class="stage-metric">
+                <span class="metric-label">Primary Stack</span>
+                <span class="metric-value">C · Python · JS</span>
+              </div>
+              <div class="stage-metric">
+                <span class="metric-label">Focus</span>
+                <span class="metric-value">DSA &amp; Systems</span>
+              </div>
+              <div class="stage-metric">
+                <span class="metric-label">Location</span>
+                <span class="metric-value">Sonipat, IN</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <!-- Right Column: Photo Aside with Cybernetic HUD Framing -->
-      <div class="hero-photo-side">
-        <div class="mech-frame-container">
-          
-          <!-- Tactical HUD Corners -->
-          <div class="corner-bracket corner-tl"></div>
-          <div class="corner-bracket corner-tr"></div>
-          <div class="corner-bracket corner-bl"></div>
-          <div class="corner-bracket corner-br"></div>
+    <!-- ABOUT & BACKGROUND -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">01 · About &amp; Background</span>
+          <h2 class="section-title">From hardware prototypes to software systems.</h2>
+          <p class="section-desc">
+            A grounded look at how I started building, what I study, and the engineering fundamentals I focus on every day.
+          </p>
+        </div>
 
-          <!-- Top HUD Header -->
-          <div class="frame-top-bar">
-            <span class="frame-id"><span class="blink-dot"></span> UNIT // IDENT-0824</span>
-            <span class="frame-mode">TARGET_LOCKED</span>
-          </div>
-
-          <!-- Photo Container -->
-          <div class="frame-image-wrapper">
-            <!-- Robotic Visual / Schematic Avatar Placeholder -->
-            <div class="avatar-robotics-graphic">
-              <!-- High-Tech Mech SVG Schematic Illustration -->
-              <svg class="mech-schematic-svg" viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Outer circuit ring -->
-                <circle cx="160" cy="170" r="130" stroke="#ffea00" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.4" class="spin-circle" />
-                <circle cx="160" cy="170" r="105" stroke="#ffffff" stroke-width="1" stroke-dasharray="2 12" opacity="0.3" />
-                
-                <!-- Crosshair reticle -->
-                <line x1="160" y1="20" x2="160" y2="320" stroke="#ffea00" stroke-width="1" opacity="0.25" />
-                <line x1="20" y1="170" x2="300" y2="170" stroke="#ffea00" stroke-width="1" opacity="0.25" />
-                
-                <!-- Stylized Mech/Cybernetic Helmet Silhouette -->
-                <path d="M110 90 L160 55 L210 90 L225 150 L210 230 L160 270 L110 230 L95 150 Z" 
-                      fill="#0d0d0d" stroke="#ffea00" stroke-width="2.5" />
-                
-                <!-- Visor / Eye Optics -->
-                <polygon points="125,145 195,145 185,165 135,165" fill="#ffea00" class="visor-pulse" />
-                <line x1="120" y1="140" x2="200" y2="140" stroke="#ffffff" stroke-width="1.5" />
-                <line x1="130" y1="170" x2="190" y2="170" stroke="#ffea00" stroke-width="1" />
-                
-                <!-- Chin vents & mechanical details -->
-                <line x1="148" y1="210" x2="172" y2="210" stroke="#ffffff" stroke-width="2" />
-                <line x1="152" y1="220" x2="168" y2="220" stroke="#ffea00" stroke-width="2" />
-                <line x1="155" y1="230" x2="165" y2="230" stroke="#ffffff" stroke-width="2" />
-
-                <!-- Tactical Side Panels -->
-                <rect x="75" y="130" width="12" height="40" fill="#141414" stroke="#ffea00" stroke-width="1.2" />
-                <rect x="233" y="130" width="12" height="40" fill="#141414" stroke="#ffea00" stroke-width="1.2" />
-                
-                <!-- Tech text markings -->
-                <text x="160" y="305" font-family="'JetBrains Mono', monospace" font-size="10" fill="#ffea00" text-anchor="middle" letter-spacing="3">AMRIT SAGAR // MECH CORE</text>
-                <text x="160" y="325" font-family="'JetBrains Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" opacity="0.7">STATUS: OPTIMAL CONFIDENCE</text>
+        <div class="about-grid">
+          <article class="card tilt-card reveal" data-tilt>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
               </svg>
             </div>
+            <h3>Early Hardware Foundations</h3>
+            <p>
+              Built an autonomous <strong>fire-detecting robot car in Class 10</strong>, integrating flame sensors, motor drivers, and microcontroller logic—sparking a lasting interest in how software controls physical systems.
+            </p>
+          </article>
 
-            <!-- Real Photo Slot Note: You can replace this wrapper with your actual <img> anytime! -->
-            <div class="photo-overlay-hud">
-              <span class="hud-coord">X: 42.909 &bull; Y: 88.102</span>
-              <span class="hud-target-lock">[LOCKED]</span>
+          <article class="card tilt-card reveal" data-tilt>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Systems &amp; Algorithmic Thinking</h3>
+            <p>
+              Strengthening core computer science through <strong>C</strong> (pointers, memory layout, compilation) and <strong>Python</strong>, paired with consistent competitive programming on Codeforces and LeetCode.
+            </p>
+          </article>
+
+          <article class="card tilt-card reveal" data-tilt>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+              </svg>
+            </div>
+            <h3>Hackathons &amp; Applied Builds</h3>
+            <p>
+              Studying Computer Science at <strong>Newton School of Technology × Rishihood University</strong>, collaborating in hackathons like SCRATCHATHON-2026 and Hacktoberfest Hack Day to ship real software.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">02 · Technical Skills</span>
+          <h2 class="section-title">Core languages, tools, and engineering stack.</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group card reveal">
+            <div class="skill-group-head">
+              <h3>Languages</h3>
+              <span class="mono-pill">Core</span>
+            </div>
+            <ul class="skill-list">
+              <li><span>C</span><span class="skill-note">Pointers, memory, GCC</span></li>
+              <li><span>Python 3</span><span class="skill-note">Scripting, backend, automation</span></li>
+              <li><span>JavaScript</span><span class="skill-note">DOM, async, interactive UI</span></li>
+              <li><span>HTML5 &amp; CSS3</span><span class="skill-note">Responsive layouts, grid</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-group card reveal">
+            <div class="skill-group-head">
+              <h3>CS &amp; Problem Solving</h3>
+              <span class="mono-pill">DSA</span>
+            </div>
+            <ul class="skill-list">
+              <li><span>Data Structures</span><span class="skill-note">Arrays, trees, graphs, hashing</span></li>
+              <li><span>Algorithms</span><span class="skill-note">Sorting, greedy, recursion, DP</span></li>
+              <li><span>Competitive Coding</span><span class="skill-note">Codeforces &amp; LeetCode</span></li>
+              <li><span>Complexity Analysis</span><span class="skill-note">Time &amp; space optimization</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-group card reveal">
+            <div class="skill-group-head">
+              <h3>Web &amp; Application Stack</h3>
+              <span class="mono-pill">Build</span>
+            </div>
+            <ul class="skill-list">
+              <li><span>FastAPI</span><span class="skill-note">Async APIs &amp; streaming</span></li>
+              <li><span>Three.js / WebGL</span><span class="skill-note">3D scenes &amp; shaders</span></li>
+              <li><span>REST Architecture</span><span class="skill-note">Client-server integration</span></li>
+              <li><span>Package Security</span><span class="skill-note">Manifest &amp; AST checks</span></li>
+            </ul>
+          </div>
+
+          <div class="skill-group card reveal">
+            <div class="skill-group-head">
+              <h3>Tooling &amp; Hardware</h3>
+              <span class="mono-pill">Env</span>
+            </div>
+            <ul class="skill-list">
+              <li><span>Git &amp; GitHub</span><span class="skill-note">Branching, PRs, collaboration</span></li>
+              <li><span>Linux / Zsh CLI</span><span class="skill-note">Shell scripting, pipes, grep</span></li>
+              <li><span>Microcontrollers</span><span class="skill-note">Sensors, motor drivers</span></li>
+              <li><span>Vercel &amp; Deployment</span><span class="skill-note">Static &amp; web shipping</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">03 · Selected Projects</span>
+          <h2 class="section-title">Software, security tools, and hardware builds.</h2>
+          <p class="section-desc">
+            A curated collection of projects spanning early robotics, supply-chain security, web workstations, and everyday utilities.
+          </p>
+        </div>
+
+        <!-- Featured Hardware Project with Extracted Transparent Robot Photo -->
+        <article class="featured-project card tilt-card reveal" data-tilt>
+          <div class="featured-media">
+            <div class="robot-pedestal">
+              <div class="pedestal-ring" aria-hidden="true"></div>
+              <img
+                src="assets/fire-detecting-robot.png"
+                alt="Autonomous Fire-Detecting Robot Car built by Amrit Sagar in Class 10"
+                class="robot-cutout"
+                loading="lazy"
+              >
             </div>
           </div>
 
-          <!-- Bottom Telemetry Footer inside Photo Card -->
-          <div class="frame-bottom-bar">
-            <div class="hazard-stripe"></div>
-            <div class="frame-readout">
-              <span>BIOMETRIC: ACTIVE</span>
-              <span class="text-yellow">DISCIPLINE: 100%</span>
+          <div class="featured-body">
+            <div class="project-meta-row">
+              <span class="project-badge">Featured Hardware Build</span>
+              <span class="project-year">Class 10</span>
             </div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Section 01: Core Objectives & About -->
-  <section id="about" class="mech-section">
-    <div class="container">
-      <div class="mech-section-heading">
-        <div class="heading-tag">// 01: SYSTEM_IDENTITY</div>
-        <h2 class="heading-title">ENGINEERING MINDSET &amp; MOMENTUM</h2>
-        <div class="heading-line"></div>
-      </div>
-
-      <div class="mech-tri-grid">
-        
-        <div class="mech-panel">
-          <div class="panel-header">
-            <span class="panel-index">#01-A</span>
-            <span class="panel-type">AI AGENT ADOPTION</span>
-          </div>
-          <div class="panel-icon-box">&#9881;</div>
-          <h3 class="panel-title">AUTONOMOUS MULTI-AGENT SYNERGY</h3>
-          <p class="panel-text">
-            Previously unfamiliar with deep AI automation, now natively orchestrating Google Antigravity (<span class="text-yellow">AGY</span>) and multi-agent loops to accelerate development cycles 10x.
-          </p>
-          <div class="panel-footer-code">&gt;&gt; AGY_SUITE // ENGAGED</div>
-        </div>
-
-        <div class="mech-panel">
-          <div class="panel-header">
-            <span class="panel-index">#01-B</span>
-            <span class="panel-type">TERMINAL MASTERY</span>
-          </div>
-          <div class="panel-icon-box">&#9002;</div>
-          <h3 class="panel-title">CLI-FIRST VELOCITY</h3>
-          <p class="panel-text">
-            Operating from the terminal shell with high efficiency. Navigating Unix directories, shell piping, command sequencing, and scripting to eliminate GUI friction.
-          </p>
-          <div class="panel-footer-code">&gt;&gt; ZSH // TERMINAL_NATIVE</div>
-        </div>
-
-        <div class="mech-panel">
-          <div class="panel-header">
-            <span class="panel-index">#01-C</span>
-            <span class="panel-type">PHYSICAL &amp; MENTAL</span>
-          </div>
-          <div class="panel-icon-box">&#9670;</div>
-          <h3 class="panel-title">GYM DISCIPLINE &amp; CONFIDENCE</h3>
-          <p class="panel-text">
-            The physical gym fuels high endurance and relentless grit. Overcoming heavy sets translates directly to solving tough algorithms and building real confidence.
-          </p>
-          <div class="panel-footer-code">&gt;&gt; DISCIPLINE // NON_NEGOTIABLE</div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 02: Interactive Robotics CLI Telemetry -->
-  <section id="telemetry" class="mech-section mech-bg-dark">
-    <div class="container">
-      
-      <div class="mech-section-heading">
-        <div class="heading-tag">// 02: LIVE_TERMINAL</div>
-        <h2 class="heading-title">INTERACTIVE COMMAND INTERFACE</h2>
-        <div class="heading-line"></div>
-      </div>
-
-      <div class="mech-terminal-box">
-        <div class="term-hud-top">
-          <div class="term-status-group">
-            <span class="term-led led-yellow"></span>
-            <span class="term-led led-white"></span>
-            <span class="term-led led-dim"></span>
-            <span class="term-label">MECH_SHELL://AMRIT_SAGAR/KERNEL_V3</span>
-          </div>
-          <div class="term-right-info">BAUD: 115200 &bull; PROTOCOL: SECURE</div>
-        </div>
-
-        <div class="term-screen" id="terminalOutput">
-          <div class="term-row"><span class="t-prompt">amrit@mech:~$</span> <span class="t-cmd">whoami --verbose</span></div>
-          <div class="t-res">NAME: Amrit Sagar | ROLE: AI Agent Engineer &amp; Systems Developer | CONFIDENCE: RISING</div>
-          
-          <div class="term-row"><span class="t-prompt">amrit@mech:~$</span> <span class="t-cmd">cat ~/system_manifest.yaml</span></div>
-          <pre class="t-code">
----
-operator: "Amrit Sagar"
-current_stack:
-  terminal: "Zsh / Advanced CLI Tooling"
-  agents: "Google Antigravity (agy), Multi-Agent Swarms"
-  languages: ["Python 3 (Core & Scripting)", "C Language (Pointers & Arch)"]
-  lifestyle_pillar: "Gym / Physical Fitness &amp; Progressive Overload"
-status: "High velocity, constant curiosity"
-          </pre>
-
-          <div class="term-row"><span class="t-prompt">amrit@mech:~$</span> <span class="t-cmd">agy --status</span></div>
-          <div class="t-res text-yellow">[ONLINE] Antigravity 2.0 Agentic Subsystems: ALL SYSTEMS NOMINAL</div>
-
-          <div class="term-row term-cursor-row">
-            <span class="t-prompt">amrit@mech:~$</span> <span class="t-typing-target"></span><span class="t-cursor">█</span>
-          </div>
-        </div>
-
-        <div class="term-hud-bottom">
-          <span class="hint-key">[TIP: CLICK TERMINAL TO INJECT TELEMETRY COMMANDS]</span>
-          <span class="mem-stat">BUFFER: 100% OK</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Section 03: Subsystems & Technical Arsenal -->
-  <section id="skills" class="mech-section">
-    <div class="container">
-      
-      <div class="mech-section-heading">
-        <div class="heading-tag">// 03: SUBSYSTEM_MATRIX</div>
-        <h2 class="heading-title">TECHNICAL SPECIFICATIONS</h2>
-        <div class="heading-line"></div>
-      </div>
-
-      <div class="subsystems-grid">
-        
-        <!-- Module 1: AGY -->
-        <div class="subsystem-card">
-          <div class="card-corner-accent"></div>
-          <div class="mod-meta">
-            <span class="mod-id">MOD-01</span>
-            <span class="mod-class">INTELLIGENCE</span>
-          </div>
-          <h3 class="mod-title">ANTIGRAVITY &amp; AI AGENTS</h3>
-          <p class="mod-desc">
-            Comfortable orchestrating AGY, designing agent prompt topologies, pair programming with LLMs, and delegating complex automated tool chains.
-          </p>
-          <div class="mod-tags">
-            <span>AGY TOOLS</span>
-            <span>AGENT SWARMS</span>
-            <span>AUTONOMOUS CODE</span>
-          </div>
-        </div>
-
-        <!-- Module 2: CLI -->
-        <div class="subsystem-card">
-          <div class="card-corner-accent"></div>
-          <div class="mod-meta">
-            <span class="mod-id">MOD-02</span>
-            <span class="mod-class">INTERFACE</span>
-          </div>
-          <h3 class="mod-title">CLI &amp; TERMINAL FLUENCY</h3>
-          <p class="mod-desc">
-            Rapid navigation, shell pipes, process supervision, file stream editing, and automated development workflows directly in macOS / Linux terminal.
-          </p>
-          <div class="mod-tags">
-            <span>UNIX / ZSH</span>
-            <span>PIPES &amp; GREP</span>
-            <span>CLI UTILITIES</span>
-          </div>
-        </div>
-
-        <!-- Module 3: Python -->
-        <div class="subsystem-card">
-          <div class="card-corner-accent"></div>
-          <div class="mod-meta">
-            <span class="mod-id">MOD-03</span>
-            <span class="mod-class">SOFTWARE</span>
-          </div>
-          <h3 class="mod-title">PYTHON PROGRAMMING</h3>
-          <p class="mod-desc">
-            Core Python fundamentals: procedural logic, object-oriented principles, modular architecture, automation scripts, and API integrations.
-          </p>
-          <div class="mod-tags">
-            <span>PYTHON 3</span>
-            <span>AUTOMATION</span>
-            <span>DATA STRUCTURES</span>
-          </div>
-        </div>
-
-        <!-- Module 4: C Language -->
-        <div class="subsystem-card">
-          <div class="card-corner-accent"></div>
-          <div class="mod-meta">
-            <span class="mod-id">MOD-04</span>
-            <span class="mod-class">LOW-LEVEL</span>
-          </div>
-          <h3 class="mod-title">C &amp; SYSTEMS ARCHITECTURE</h3>
-          <p class="mod-desc">
-            Foundations of memory addresses, pointer arithmetic, manual allocation, compilation mechanics, and fundamental computational logic.
-          </p>
-          <div class="mod-tags">
-            <span>C BASICS</span>
-            <span>POINTERS</span>
-            <span>COMPILERS (GCC)</span>
-          </div>
-        </div>
-
-        <!-- Module 5: Gym & Fitness -->
-        <div class="subsystem-card">
-          <div class="card-corner-accent"></div>
-          <div class="mod-meta">
-            <span class="mod-id">MOD-05</span>
-            <span class="mod-class">DISCIPLINE</span>
-          </div>
-          <h3 class="mod-title">GYM &amp; PHYSICAL RESILIENCE</h3>
-          <p class="mod-desc">
-            Consistent physical training, progressive overload, and athletic discipline that powers mental stamina, sharpness, and high work capacity.
-          </p>
-          <div class="mod-tags">
-            <span>WEIGHTLIFTING</span>
-            <span>CONSISTENCY</span>
-            <span>MENTAL ENDURANCE</span>
-          </div>
-        </div>
-
-        <!-- Module 6: Confidence -->
-        <div class="subsystem-card highlight-subsystem">
-          <div class="card-corner-accent"></div>
-          <div class="mod-meta">
-            <span class="mod-id">MOD-06</span>
-            <span class="mod-class text-yellow">MOMENTUM</span>
-          </div>
-          <h3 class="mod-title text-yellow">EVOLVING CONFIDENCE</h3>
-          <p class="mod-desc">
-            Transitioned from hesitation to active execution. Confident in debugging errors, learning unfamiliar frameworks, and delivering real solutions.
-          </p>
-          <div class="mod-tags">
-            <span>SELF-DIRECTED</span>
-            <span>RAPID LEARNING</span>
-            <span>HIGH VELOCITY</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 04: Evolution Timeline / Roadmap -->
-  <section id="timeline" class="mech-section mech-bg-dark">
-    <div class="container">
-      
-      <div class="mech-section-heading">
-        <div class="heading-tag">// 04: TRAJECTORY_LOG</div>
-        <h2 class="heading-title">OPERATIONAL MILESTONES</h2>
-        <div class="heading-line"></div>
-      </div>
-
-      <div class="mech-timeline">
-        
-        <div class="timeline-step">
-          <div class="step-num">01</div>
-          <div class="step-panel">
-            <div class="step-tag text-yellow">STAGE 01 &bull; COMPUTATION BASICS</div>
-            <h3 class="step-title">The Foundation in C</h3>
-            <p class="step-desc">
-              Began dissecting how hardware executes code. Explored compilation, pointers, memory logic, and low-level algorithms.
+            <h3>Autonomous Fire-Detecting Robot Car</h3>
+            <p>
+              Designed and assembled a four-wheel wooden-chassis autonomous robot capable of detecting nearby flame and heat sources. Built using an onboard microcontroller, dual-channel motor driver board, geared DC motors, and a front-mounted infrared flame sensor array for directional response.
             </p>
+            <ul class="tag-row">
+              <li>Embedded Systems</li>
+              <li>IR Flame Sensor</li>
+              <li>Motor Driver PCB</li>
+              <li>Robotics</li>
+            </ul>
           </div>
-        </div>
+        </article>
 
-        <div class="timeline-step">
-          <div class="step-num">02</div>
-          <div class="step-panel">
-            <div class="step-tag text-yellow">STAGE 02 &bull; VERSATILE SCRIPTING</div>
-            <h3 class="step-title">Python Core Foundations</h3>
-            <p class="step-desc">
-              Adopted Python for rapid logic building, handling data structures, and connecting modular components.
+        <!-- Software Projects Grid -->
+        <div class="projects-grid">
+          <article class="project-card card tilt-card reveal" data-tilt>
+            <div class="project-card-top">
+              <span class="project-type">Security · Hackathon</span>
+              <a href="https://github.com/Amrit-sagarr/pratyancha-hacktoberfest" target="_blank" rel="noopener noreferrer" class="repo-link" aria-label="View VeriPack on GitHub">
+                <span>GitHub</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+            <h3>VeriPack — Package Integrity Analyzer</h3>
+            <p>
+              Supply-chain security analyzer for npm (<code>.tgz</code>) and PyPI (<code>.whl</code> / <code>.tar.gz</code>) packages. Verifies published registry archives against upstream GitHub source repositories to flag lifecycle injections and obfuscated ghost files.
             </p>
-          </div>
-        </div>
+            <ul class="tag-row">
+              <li>Python</li>
+              <li>AST &amp; Manifest Audit</li>
+              <li>Supply-Chain Security</li>
+            </ul>
+          </article>
 
-        <div class="timeline-step">
-          <div class="step-num">03</div>
-          <div class="step-panel">
-            <div class="step-tag text-yellow">STAGE 03 &bull; ENVIRONMENT MASTERY</div>
-            <h3 class="step-title">CLI Navigation &amp; Shell Speed</h3>
-            <p class="step-desc">
-              Substantially upgraded command line proficiency. Directing developer workflows, git versions, and tools without relying on slow GUIs.
+          <article class="project-card card tilt-card reveal" data-tilt>
+            <div class="project-card-top">
+              <span class="project-type">Full-Stack · WebGL</span>
+              <a href="https://github.com/Amrit-sagarr/aura-studio" target="_blank" rel="noopener noreferrer" class="repo-link" aria-label="View AURA Studio on GitHub">
+                <span>GitHub</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+            <h3>AURA Studio</h3>
+            <p>
+              High-performance web workstation built with an asynchronous FastAPI streaming backend, Three.js WebGL visuals, structured collapsible response parsing, and real-time search integration.
             </p>
-          </div>
-        </div>
+            <ul class="tag-row">
+              <li>FastAPI</li>
+              <li>JavaScript</li>
+              <li>Three.js</li>
+            </ul>
+          </article>
 
-        <div class="timeline-step">
-          <div class="step-num">04</div>
-          <div class="step-panel">
-            <div class="step-tag text-yellow">STAGE 04 &bull; AGENTIC REVOLUTION</div>
-            <h3 class="step-title">Embracing AGY &amp; Autonomous AI</h3>
-            <p class="step-desc">
-              Integrated Google Antigravity and modern agent swarms into daily development, transforming speed and technical horizons.
+          <article class="project-card card tilt-card reveal" data-tilt>
+            <div class="project-card-top">
+              <span class="project-type">CLI Utility</span>
+              <a href="https://github.com/Amrit-sagarr/EXPENSE-TRACKER" target="_blank" rel="noopener noreferrer" class="repo-link" aria-label="View Expense Tracker on GitHub">
+                <span>GitHub</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+            <h3>Expense Tracker CLI</h3>
+            <p>
+              Clean Python command-line utility for logging, categorizing, and calculating daily personal expenses directly from the terminal with minimal overhead.
             </p>
-          </div>
+            <ul class="tag-row">
+              <li>Python 3</li>
+              <li>CLI</li>
+              <li>Finance Logic</li>
+            </ul>
+          </article>
         </div>
 
-        <div class="timeline-step current-step">
-          <div class="step-num step-highlight">NOW</div>
-          <div class="step-panel panel-highlight">
-            <div class="step-tag text-white">ACTIVE STATE &bull; MOMENTUM &amp; DISCIPLINE</div>
-            <h3 class="step-title text-yellow">Full Velocity &amp; Confidence</h3>
-            <p class="step-desc text-white">
-              Reinforced by gym discipline, terminal speed, and AI pair programming—ready to tackle ambitious engineering challenges.
-            </p>
-          </div>
+        <div class="section-footer-cta reveal">
+          <a href="https://github.com/Amrit-sagarr?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span>View All Repositories on GitHub</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M7 7h10v10"></path>
+            </svg>
+          </a>
         </div>
-
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- CODING & COMPETITIVE PROGRAMMING PROFILES -->
+    <section id="profiles" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">04 · Developer &amp; Competitive Profiles</span>
+          <h2 class="section-title">Open source &amp; algorithmic problem solving.</h2>
+          <p class="section-desc">
+            Direct links to my source repositories and competitive programming handles.
+          </p>
+        </div>
 
-  <!-- Section 05: Contact / Transmission -->
-  <section id="contact" class="mech-section">
-    <div class="container">
-      <div class="transmission-box">
-        <div class="trans-top-hazard"></div>
-        <div class="trans-content">
-          <div class="heading-tag">// INITIATE_TRANSMISSION</div>
-          <h2 class="trans-title">CONNECT WITH <span class="text-yellow">AMRIT SAGAR</span></h2>
-          <p class="trans-desc">
-            Available for AI agent workflows, software development, terminal systems collaboration, and technical projects.
+        <div class="profiles-grid">
+          <a href="https://github.com/Amrit-sagarr" target="_blank" rel="noopener noreferrer" class="profile-card card tilt-card reveal" data-tilt>
+            <div class="profile-head">
+              <div class="profile-icon github-bg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </div>
+              <span class="profile-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>GitHub</h3>
+            <p class="profile-handle">@Amrit-sagarr</p>
+            <p class="profile-desc">Source code for web applications, hackathon security tools, Python utilities, and open-source contributions.</p>
+            <span class="profile-cta">github.com/Amrit-sagarr</span>
+          </a>
+
+          <a href="https://codeforces.com/profile/Amrit_sagar" target="_blank" rel="noopener noreferrer" class="profile-card card tilt-card reveal" data-tilt>
+            <div class="profile-head">
+              <div class="profile-icon codeforces-bg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 7.5A1.5 1.5 0 0 1 6 9v10.5A1.5 1.5 0 0 1 4.5 21h-3A1.5 1.5 0 0 1 0 19.5V9a1.5 1.5 0 0 1 1.5-1.5h3zm9-4.5A1.5 1.5 0 0 1 15 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5v-15A1.5 1.5 0 0 1 10.5 3h3zm9 7.5A1.5 1.5 0 0 1 24 12v7.5a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5V12a1.5 1.5 0 0 1 1.5-1.5h3z"/></svg>
+              </div>
+              <span class="profile-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Codeforces</h3>
+            <p class="profile-handle">@Amrit_sagar</p>
+            <p class="profile-desc">Timed algorithmic contests, constructive math, greedy strategies, and C/Python competitive problem solving.</p>
+            <span class="profile-cta">codeforces.com/profile/Amrit_sagar</span>
+          </a>
+
+          <a href="https://leetcode.com/u/Amrit_sagar" target="_blank" rel="noopener noreferrer" class="profile-card card tilt-card reveal" data-tilt>
+            <div class="profile-head">
+              <div class="profile-icon leetcode-bg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+              </div>
+              <span class="profile-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>LeetCode</h3>
+            <p class="profile-handle">@Amrit_sagar</p>
+            <p class="profile-desc">Structured practice across arrays, linked lists, trees, graphs, dynamic programming, and optimal time-space solutions.</p>
+            <span class="profile-cta">leetcode.com/u/Amrit_sagar</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS & CERTIFICATIONS -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">05 · Achievements &amp; Certifications</span>
+          <h2 class="section-title">Hackathons and verified participation.</h2>
+          <p class="section-desc">
+            Click any certificate below to inspect the full-resolution document.
+          </p>
+        </div>
+
+        <div class="achievements-grid">
+          <article class="achievement-card card tilt-card reveal" data-tilt>
+            <button
+              type="button"
+              class="cert-thumb-btn"
+              data-cert-src="assets/hacktoberfest-2026-certificate.jpg"
+              data-cert-title="Hacktoberfest '26 — Certificate of Attendance (Oct 31, 2026)"
+              aria-label="Inspect Hacktoberfest 2026 certificate"
+            >
+              <img
+                src="assets/hacktoberfest-2026-certificate.jpg"
+                alt="Hacktoberfest 26 Certificate of Attendance issued to Amrit Sagar for Hacktoberfest Hack Day Sonipat x Rishihood University on October 31, 2026"
+                loading="lazy"
+              >
+              <span class="cert-zoom-pill">View Full Certificate</span>
+            </button>
+            <div class="achievement-body">
+              <div class="project-meta-row">
+                <span class="project-badge">Open Source Event</span>
+                <span class="project-year">October 31, 2026</span>
+              </div>
+              <h3>Hacktoberfest ’26 — Hack Day Sonipat</h3>
+              <p>
+                In-person open-source hack day hosted at <strong>Rishihood University</strong>, powered by <strong>MLH × DEV</strong> with presenting partner <strong>DigitalOcean</strong>.
+              </p>
+            </div>
+          </article>
+
+          <article class="achievement-card card tilt-card reveal" data-tilt>
+            <button
+              type="button"
+              class="cert-thumb-btn"
+              data-cert-src="assets/scratchathon-2026-certificate.jpg"
+              data-cert-title="SCRATCHATHON-2026 — Games Hackathon Certificate (Sep 22, 2026)"
+              aria-label="Inspect SCRATCHATHON-2026 certificate"
+            >
+              <img
+                src="assets/scratchathon-2026-certificate.jpg"
+                alt="Newton School of Technology SCRATCHATHON-2026 Games Hackathon Certificate awarded to Amrit Sagar on September 22, 2026"
+                loading="lazy"
+              >
+              <span class="cert-zoom-pill">View Full Certificate</span>
+            </button>
+            <div class="achievement-body">
+              <div class="project-meta-row">
+                <span class="project-badge">College Hackathon</span>
+                <span class="project-year">September 22, 2026</span>
+              </div>
+              <h3>SCRATCHATHON-2026 — Games Hackathon</h3>
+              <p>
+                Awarded for active participation in the college-level games hackathon organized by <strong>Newton School of Technology</strong>.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="contact-panel card reveal">
+          <span class="section-tag">06 · Contact</span>
+          <h2 class="section-title">Let’s build something meaningful.</h2>
+          <p class="contact-desc">
+            Open to software engineering internships, hackathon teams, and systems or web development collaborations.
           </p>
 
-          <div class="trans-actions">
-            <a href="mailto:amrit@example.com" class="mech-btn btn-primary-yellow">
-              <span class="btn-corner"></span>
-              DISPATCH DIRECT EMAIL &#9658;
+          <div class="contact-actions">
+            <a href="mailto:amsagar86@gmail.com" class="btn btn-primary">
+              <span>amsagar86@gmail.com</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="M22 7l-10 7L2 7"></path>
+              </svg>
             </a>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="mech-btn btn-outline-white">
-              <span class="btn-corner"></span>
-              GITHUB TERMINAL
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="mech-btn btn-outline-white">
-              <span class="btn-corner"></span>
-              LINKEDIN NETWORK
-            </a>
+            <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-email="amsagar86@gmail.com">
+              Copy Email
+            </button>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://github.com/Amrit-sagarr" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://codeforces.com/profile/Amrit_sagar" target="_blank" rel="noopener noreferrer">Codeforces</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://leetcode.com/u/Amrit_sagar" target="_blank" rel="noopener noreferrer">LeetCode</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Mechanical Footer -->
-  <footer class="mech-footer">
-    <div class="container footer-row">
-      <div class="footer-left">
-        <span class="text-yellow">// AMRIT SAGAR</span> &bull; ROBOTICS &amp; AGENTIC INTERFACE
-      </div>
-      <div class="footer-right">
-        <span>PALETTE: BLACK / WHITE / CYBER YELLOW</span>
-        <a href="#home" class="back-to-top">&#9650; TOP_OF_STACK</a>
-      </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="yearNow">2026</span> Amrit Sagar. Built with Three.js &amp; clean web standards.</p>
+      <a href="#home" class="back-top">Back to top ↑</a>
     </div>
   </footer>
 
+  <!-- CERTIFICATE LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="certModalTitle">Certificate</h3>
+        <button type="button" class="modal-close" id="certModalClose" aria-label="Close certificate preview">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="certModalImg" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js for 3D WebGL Scene -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
